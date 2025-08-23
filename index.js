@@ -4,15 +4,14 @@ const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 const cookieParser = require("cookie-parser");
 
+const config = require("./config/key"); //config 가져오기
+
 //user 모델 가져오기
 const { User } = require("./model/user");
 
 //몽고Db 연결
 mongoose
-  .connect(
-    "mongodb+srv://arkim:rladkfma1234@react-blog.lxaspvq.mongodb.net/?retryWrites=true&w=majority&appName=React-blog",
-    { useNewUrlParser: true }
-  )
+  .connect(config.mongoURI, { useNewUrlParser: true })
   .then(() => console.log("DB Connected"))
   .catch((err) => console.error(err));
 
